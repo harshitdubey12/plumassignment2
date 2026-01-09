@@ -28,10 +28,16 @@ export default function App() {
       const data = file ? await processImage(file) : await processText(text);
       setResult(data);
     } catch (err) {
-      const msg =
+      console.error("Submission error:", err);
+      let msg =
         err?.response?.data?.message ||
         err?.message ||
         "Request failed. Check backend logs.";
+      
+      if (err.message === "Network Error" || err.code === "ERR_NETWORK") {
+        msg = "Network Error: Cannot connect to server. Please check if the backend is running and accessible.";
+      }
+      
       setError(String(msg));
     } finally {
       setLoading(false);
